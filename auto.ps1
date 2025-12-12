@@ -1,9 +1,8 @@
-python ./blog/map.py
-python ./download/applications/map.py
-python ./download/audios/map.py
-python ./download/documents/map.py
-python ./download/photos/map.py
-python ./download/videos/map.py
-python ./download/map.py
-python ./search/map.py
+python ./cv/download/applications/map.py
+python ./cv/download/audios/map.py
+python ./cv/download/documents/map.py
+python ./cv/download/photos/map.py
+python ./cv/download/videos/map.py
+python ./cv/download/map.py
+python ./cv/search/map.py
 python ./sitemap.py
