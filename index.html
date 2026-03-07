@@ -1,11 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mi Portafolio Minimalista</title>
+    <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
-    <a href="/cv/">CV</a>
+
+    <!-- Navegación -->
+    <header class="navbar">
+        <div class="logo-container">
+            <svg class="logo" viewBox="0 0 1024 1024" version="1.1" id="svg2372" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"> <defs id="defs2369" /> <g id="layer1" transform="matrix(1.1509219,0,0,1.1509217,404.69244,337.98405)"> <path style="display:inline;fill:currentColor;fill-opacity:1;stroke:currentColor;stroke-width:5.29201;stroke-opacity:1" d="M 248.08589,-229.93134 C 224.89442,-62.417617 190.4407,223.95449 -140.25928,292.42479 L 93.224346,536.60338 C 366.98718,246.56967 376.47678,-2.3945078 248.08589,-229.93134 Z" id="path2302" /> <path style="fill:currentColor;fill-opacity:1;stroke:currentColor;stroke-width:5.29201;stroke-opacity:1" d="M -61.613565,-229.92611 C -38.422096,-62.412386 -3.9683716,223.95973 326.73161,292.43003 L 93.247984,536.60861 C -180.51485,246.57491 -190.00445,-2.3892762 -61.613565,-229.92611 Z" id="path300" transform="translate(9.8200308e-6)" /> </g> </svg>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <section class="hero">
+            <h1>Hola, soy <span>dlemo-kun</span></h1>
+            <p>Bienvenido a mi espacio digital. Explora mi trayectoria, contenido y proyectos.</p>
+        </section>
+
+        <section class="bento-grid">
+            <a href="/cv/" class="card card-primary" target="_blank">
+                <i class="ph ph-file-text card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-description"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 17h6" /><path d="M9 13h6" /></svg> Mira mi currículum</h2>
+                <p>Conoce mi experiencia laboral, educación y las habilidades que he adquirido a lo largo de mi carrera.</p>
+            </a>
+            <div class="card card-youtube">
+                <a href="URL_A_TU_YOUTUBE" class="enlace-tarjeta-completa" target="_blank" aria-label="Ir a mi canal de YouTube"></a>
+                <div class="contenido-tarjeta">
+                    <i class="ph ph-youtube-logo card-icon"></i>
+                    <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" preserveAspectRatio="xMidYMid" viewBox="0 0 256 180"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134Z"/><path fill="#FFF" d="m102.421 128.06 66.328-38.418-66.328-38.418z"/></svg> YouTube</h2>
+                    <p>Mi canal de YouTube. ¡Suscríbete para no perderte nada!</p>
+                </div>
+                <a href="URL_AL_VIDEO" id="latest-video-link" class="card card-video enlace-video-superior" target="_blank">
+                    <div class="video-thumbnail-container">
+                        <img id="latest-video-thumb" src="/assets/png/thumbnail.png" alt="Cargando miniatura..." class="video-thumbnail">
+                        <div class="play-overlay">
+                            <i class="ph ph-play-circle"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3 id="latest-video-title">Entrega del premio del concurso del Calendario JICA 2026 #jica #vlog</h3>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <a href="/blog/" class="card card-blog">
+                <i class="ph ph-article card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-book-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12" /><path d="M19 16h-12a2 2 0 0 0 -2 2" /><path d="M9 8h6" /></svg> Lee mi Blog</h2>
+                <p>Reflexiones, artículos técnicos y pensamientos aleatorios sobre el mundo.</p>
+            </a>
+            <a href="URL_LOREM_2" class="card">
+                <i class="ph ph-code card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-question-mark"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 8a3.5 3 0 0 1 3.5 -3h1a3.5 3 0 0 1 3.5 3a3 3 0 0 1 -2 3a3 4 0 0 0 -2 4" /><path d="M12 19l0 .01" /></svg></h2>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Molestiae adipisci quos omnis hic animi reiciendis error.</p>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024-2026 dlemo-kun</p>
+    </footer>
+
+    <script src="/js/index.js"></script>
 </body>
 </html>

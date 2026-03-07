@@ -1,0 +1,266 @@
+/* --- VARIABLES DE TEMA (Modo Claro por defecto) --- */
+:root {
+    --bg-color: #f8f9fa;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --card-bg: #ffffff;
+    --card-border: #e9ecef;
+    --accent: #000000;
+    --hover-bg: #f1f3f5;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121212;
+        --text-main: #f8f9fa;
+        --text-muted: #adb5bd;
+        --card-bg: #1e1e1e;
+        --card-border: #2d2d2d;
+        --accent: #ffffff;
+        --hover-bg: #2b2b2b;
+    }
+}
+
+/* --- RESET BÁSICO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- NAVEGACIÓN --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    z-index: 9;
+}
+
+
+.logo {
+    background-color: var(--bg-color);
+    padding: 5px;
+    margin: 5px;
+    border-radius: 9999px;
+    height: 60px; /* Ajusta según tu SVG */
+    width: auto;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#theme-toggle:hover {
+    background-color: var(--hover-bg);
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- CUADRÍCULA (PC y MÓVIL) --- */
+.bento-grid {
+    display: grid;
+    /* En móvil es 1 columna, en PC se adapta automáticamente */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* --- TARJETAS (Mini Artículos) --- */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-color: var(--text-muted);
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.card h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.card-youtube {
+    position: relative; /* Muy importante para que el truco funcione */
+    grid-row: span 2;
+}
+
+/* Tamaños especiales para PC */
+@media (min-width: 768px) {
+    .card-primary {
+        grid-column: span 2;
+    }
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- TARJETA ÚLTIMO VIDEO --- */
+.card-video {
+    padding: 0;
+    overflow: hidden;
+    gap: 0;
+    margin-top: auto;
+    display: block; /* Asegura que la etiqueta <a> se comporte como bloque */
+}
+
+.video-thumbnail-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #222;
+    overflow: hidden;
+}
+
+.video-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Efecto Hover: Zoom a la imagen */
+.card-video:hover .video-thumbnail {
+    transform: scale(1.05);
+}
+
+/* Capa oscura y botón de Play */
+.play-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1; /* Lo ponemos en la capa 1 */
+}
+
+.card-video:hover .play-overlay {
+    opacity: 1;
+}
+
+/* NUEVO: Contenedor del título superpuesto */
+.video-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Un degradado que va de negro semitransparente abajo hacia transparente arriba */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: 40px 15px 15px 15px; /* Más padding arriba para que el degradado sea suave */
+    box-sizing: border-box;
+    z-index: 2; /* Lo ponemos en la capa 2 para que esté por encima de la imagen y del efecto hover */
+}
+
+/* NUEVO: Estilos del título para que se vea bien sobre la imagen */
+.video-info h3 {
+    color: #ffffff; /* Texto blanco */
+    font-size: 0.9rem;
+    line-height: 1.3;
+    margin: 0; /* Quitamos márgenes por defecto */
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Sombra para que resalte más */
+}
+/* 1. EL ENLACE INVISIBLE QUE CUBRE TODO */
+.enlace-tarjeta-completa {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0; /* Lo estiramos a los 4 bordes */
+    z-index: 1; /* Lo ponemos en la primera capa */
+}
+
+/* 2. LOS TEXTOS (Para que no bloqueen el clic) */
+.contenido-tarjeta {
+    position: relative;
+    z-index: 2; /* Por encima del enlace invisible */
+    pointer-events: none; /* Magia: Hace que el clic "atraviese" el texto y pulse el enlace de fondo */
+}
+
+/* 3. EL ENLACE DEL VIDEO (Para que le gane al enlace del canal) */
+.enlace-video-superior {
+    position: relative;
+    z-index: 3; /* La capa más alta. Si haces clic aquí, no se pulsa el fondo */
+}
