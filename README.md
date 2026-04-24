@@ -1,6 +1,6 @@
 # **dlemo-kun**
 
-**Versión: 3.4.0**
+**Versión: 3.4.0b**
 
 ¡Bienvenido al repositorio oficial de mi sitio web personal! 
 
