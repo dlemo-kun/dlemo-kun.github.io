@@ -1,4 +1,4 @@
-const CHANNEL_ID = 'UCXXXXXXXXXXXXXXX'; 
+const CHANNEL_ID = 'UC-jn1Ot6rOj1Cc9PREl8FjQ'; 
 
 const youtubeFeedUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`);
 const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${youtubeFeedUrl}`;
@@ -18,6 +18,5 @@ fetch(apiUrl)
         }
     })
     .catch(error => {
-        console.error('Error al cargar el video de YouTube:', error);
-        document.getElementById('latest-video-title').textContent = 'Entrega del premio del concurso del Calendario JICA 2026 #jica #vlog';
+        console.error('Error title, thumb and link YouTube video:', error);
     });

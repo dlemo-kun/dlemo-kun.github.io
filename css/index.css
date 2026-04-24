@@ -1,4 +1,3 @@
-/* --- VARIABLES DE TEMA (Modo Claro por defecto) --- */
 :root {
     --bg-color: #f8f9fa;
     --text-main: #212529;
@@ -21,7 +20,6 @@
     }
 }
 
-/* --- RESET BÁSICO --- */
 * {
     margin: 0;
     padding: 0;
@@ -38,7 +36,6 @@ body {
 
 a { text-decoration: none; color: inherit; }
 
-/* --- NAVEGACIÓN --- */
 .navbar {
     position: sticky;
     top: 0;
@@ -57,7 +54,7 @@ a { text-decoration: none; color: inherit; }
     padding: 5px;
     margin: 5px;
     border-radius: 9999px;
-    height: 60px; /* Ajusta según tu SVG */
+    height: 60px;
     width: auto;
 }
 
@@ -79,7 +76,6 @@ a { text-decoration: none; color: inherit; }
     background-color: var(--hover-bg);
 }
 
-/* --- CONTENEDOR PRINCIPAL --- */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -100,19 +96,16 @@ a { text-decoration: none; color: inherit; }
 .hero p {
     color: var(--text-muted);
     font-size: 1.1rem;
-    max-width: 600px;
+    max-width: 650px;
     margin: 0 auto;
 }
 
-/* --- CUADRÍCULA (PC y MÓVIL) --- */
 .bento-grid {
     display: grid;
-    /* En móvil es 1 columna, en PC se adapta automáticamente */
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
 }
 
-/* --- TARJETAS (Mini Artículos) --- */
 .card {
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -152,18 +145,28 @@ a { text-decoration: none; color: inherit; }
 }
 
 .card-youtube {
-    position: relative; /* Muy importante para que el truco funcione */
+    position: relative;
     grid-row: span 2;
 }
 
-/* Tamaños especiales para PC */
+.post-img {
+    border-radius: 20px;
+}
+
 @media (min-width: 768px) {
+    .post-img {
+        max-width: 200px;
+    }
+}
+@media (min-width: 1070px) { 
     .card-primary {
         grid-column: span 2;
     }
+    .card-super-primary {
+        grid-column: span 3;
+    }
 }
 
-/* --- FOOTER --- */
 footer {
     text-align: center;
     padding: 40px 20px;
@@ -171,13 +174,12 @@ footer {
     font-size: 0.9rem;
 }
 
-/* --- TARJETA ÚLTIMO VIDEO --- */
 .card-video {
     padding: 0;
     overflow: hidden;
     gap: 0;
     margin-top: auto;
-    display: block; /* Asegura que la etiqueta <a> se comporte como bloque */
+    display: block;
 }
 
 .video-thumbnail-container {
@@ -195,12 +197,10 @@ footer {
     transition: transform 0.4s ease;
 }
 
-/* Efecto Hover: Zoom a la imagen */
 .card-video:hover .video-thumbnail {
     transform: scale(1.05);
 }
 
-/* Capa oscura y botón de Play */
 .play-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -212,55 +212,50 @@ footer {
     font-size: 3.5rem;
     opacity: 0;
     transition: opacity 0.3s ease;
-    z-index: 1; /* Lo ponemos en la capa 1 */
+    z-index: 1;
 }
 
 .card-video:hover .play-overlay {
     opacity: 1;
 }
 
-/* NUEVO: Contenedor del título superpuesto */
 .video-info {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    /* Un degradado que va de negro semitransparente abajo hacia transparente arriba */
     background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
-    padding: 40px 15px 15px 15px; /* Más padding arriba para que el degradado sea suave */
+    padding: 40px 15px 15px 15px;
     box-sizing: border-box;
-    z-index: 2; /* Lo ponemos en la capa 2 para que esté por encima de la imagen y del efecto hover */
+    z-index: 2;
 }
 
-/* NUEVO: Estilos del título para que se vea bien sobre la imagen */
 .video-info h3 {
-    color: #ffffff; /* Texto blanco */
+    color: #ffffff;
     font-size: 0.9rem;
     line-height: 1.3;
-    margin: 0; /* Quitamos márgenes por defecto */
+    margin: 0;
     display: -webkit-box;
     line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Sombra para que resalte más */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
 }
-/* 1. EL ENLACE INVISIBLE QUE CUBRE TODO */
+
 .enlace-tarjeta-completa {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0; /* Lo estiramos a los 4 bordes */
-    z-index: 1; /* Lo ponemos en la primera capa */
+    top: 0; left: 0; right: 0; bottom: 0; 
+    z-index: 1; 
 }
 
-/* 2. LOS TEXTOS (Para que no bloqueen el clic) */
 .contenido-tarjeta {
     position: relative;
-    z-index: 2; /* Por encima del enlace invisible */
-    pointer-events: none; /* Magia: Hace que el clic "atraviese" el texto y pulse el enlace de fondo */
+    z-index: 2; 
+    pointer-events: none; 
 }
 
-/* 3. EL ENLACE DEL VIDEO (Para que le gane al enlace del canal) */
 .enlace-video-superior {
     position: relative;
-    z-index: 3; /* La capa más alta. Si haces clic aquí, no se pulsa el fondo */
+    z-index: 3;
 }

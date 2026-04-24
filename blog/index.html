@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dlemo-kun // Blog</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/blog.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo-container">
+            <svg class="logo" viewBox="0 0 1024 1024" version="1.1" id="svg2372" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"> <defs id="defs2369" /> <g id="layer1" transform="matrix(1.1509219,0,0,1.1509217,404.69244,337.98405)"> <path style="display:inline;fill:currentColor;fill-opacity:1;stroke:currentColor;stroke-width:5.29201;stroke-opacity:1" d="M 248.08589,-229.93134 C 224.89442,-62.417617 190.4407,223.95449 -140.25928,292.42479 L 93.224346,536.60338 C 366.98718,246.56967 376.47678,-2.3945078 248.08589,-229.93134 Z" id="path2302" /> <path style="fill:currentColor;fill-opacity:1;stroke:currentColor;stroke-width:5.29201;stroke-opacity:1" d="M -61.613565,-229.92611 C -38.422096,-62.412386 -3.9683716,223.95973 326.73161,292.43003 L 93.247984,536.60861 C -180.51485,246.57491 -190.00445,-2.3892762 -61.613565,-229.92611 Z" id="path300" transform="translate(9.8200308e-6)" /> </g> </svg>
+        </a>
+        <!-- <div class="view-mode-toggle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-question-mark"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 8a3.5 3 0 0 1 3.5 -3h1a3.5 3 0 0 1 3.5 3a3 3 0 0 1 -2 3a3 4 0 0 0 -2 4" /><path d="M12 19l0 .01" /></svg>
+            <input type="text" class="view-mode-inp" placeholder="Búsqueda. eg: 0034">
+        </div> -->
+    </header>
+
+    <main class="container">
+        <section class="bento-grid">
+            <a href="/cv/" class="card card-primary">
+                <i class="ph ph-file-text card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-briefcase-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /></svg> Mira mi currículum</h2>
+                <p>Conoce mi experiencia laboral, educación y las habilidades que he adquirido a lo largo de mi carrera.</p>
+            </a>
+            <a href="/" class="card">
+                <i class="ph ph-file-text card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-home"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg> Vaya a el Inicio</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor modi perferendis esse exercitationem!</p>
+            </a>
+        </section>
+        <!-- PAGE VIEW MODE -->
+        <section class="page-view-container" id="pageView">
+            <div class="page-display">
+                <img id="pageImage" src="/assets/webp/blog/pages/007_002_001_001.webp" alt="Página del cómic">
+            </div>
+
+            <div class="page-info">
+                Página <span id="currentPageNum">1</span> de <span id="totalPages">8</span>
+            </div>
+
+            <div class="navigation-controls">
+                <button class="nav-btn" id="btnFirst" title="Ir a la primera página (Home)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevrons-left"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 7l-5 5l5 5" /><path d="M17 7l-5 5l5 5" /></svg>
+                </button>
+                <button class="nav-btn" id="btnPrev" title="Página anterior (Flecha izquierda)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg>
+                </button>
+                <button class="nav-btn" id="btnNext" title="Página siguiente (Flecha derecha)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                </button>
+                <button class="nav-btn" id="btnLast" title="Ir a la última página (End)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevrons-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7l5 5l-5 5" /><path d="M13 7l5 5l-5 5" /></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- CASCADE VIEW MODE -->
+        <section class="cascade-view-container" id="cascadeView" style="display: none;">
+            <div class="cascade-pages" id="cascadePages">
+                <!-- Las páginas se generan dinámicamente con JavaScript -->
+            </div>
+        </section>
+        <section class="bento-grid">
+            <a href="mailto:dlemo-kun@zohomail.com" class="card" target="_blank">
+                <i class="ph ph-code card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-mail"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></svg> Correo electrónico</h2>
+                <p>Para consultas profesionales, oportunidades laborales o colaboraciones, puedes escribirme directamente a <b>dlemo-kun@zohomail.com</b>. Reviso mi bandeja de entrada con frecuencia y procuro responder a la brevedad.</p>
+            </a>
+            <a href="https://www.linkedin.com/in/diego-alejandro-lemos-g%C3%B3mez-a5226134b?" class="card" target="_blank">
+                <i class="ph ph-code card-icon"></i>
+                <h2><svg preserveAspectRatio="xMidYMid" width="30" height="30" viewBox="0 0 256 256"><path d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009-.002-12.157 9.851-22.014 22.008-22.016 12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453" fill="#0A66C2"/></svg> LinkedIn</h2>
+                <p>Este es mi perfil profesional principal. Si te interesa conectar para discutir proyectos, ofertas laborales o temas relacionados con la industria, te invito a contactarme por aquí. Es el medio ideal para el networking estructurado.</p>
+            </a>
+            <a href="https://github.com/dlemo-kun" class="card"  target="_blank">
+                <i class="ph ph-file-text card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" fill="currentColor" /></svg> GitHub</h2>
+                <p>Aquí se encuentra mi portafolio técnico y el código fuente de mis proyectos. Si deseas evaluar mi estilo de programación, revisar mis contribuciones o colaborar en algún repositorio, puedes explorar mi perfil.</p>
+            </a>
+            <a href="https://x.com/dlemo_kun?s=09l" class="card" target="_blank">
+                <i class="ph ph-code card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 1200 1227"><path fill="currentColor" d="M714.163 519.284 1160.89 0h-105.86L667.137 450.887 357.328 0H0l468.492 681.821L0 1226.37h105.866l409.625-476.152 327.181 476.152H1200L714.137 519.284h.026ZM569.165 687.828l-47.468-67.894-377.686-540.24h162.604l304.797 435.991 47.468 67.894 396.2 566.721H892.476L569.165 687.854v-.026Z"/></svg> Twitter</h2>
+                <p>Utilizo esta plataforma para mantenerme al día con las tendencias tecnológicas y compartir opiniones breves sobre el sector. Es un canal útil para una interacción más directa y ágil.</p>
+            </a>
+            <a href="https://www.youtube.com/@dlemo-kun" class="card" target="_blank">
+                <i class="ph ph-code card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" preserveAspectRatio="xMidYMid" viewBox="0 0 256 180"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134Z"/><path fill="#FFF" d="m102.421 128.06 66.328-38.418-66.328-38.418z"/></svg> YouTube</h2>
+                <p>Mi canal de YouTube. ¡Suscríbete para no perderte nada! Un espacio flexible donde comparto contenido diverso.</p>
+            </a>
+            <a href="https://chat.whatsapp.com/LFQ6h7xjHpr1SBw2Igp8TD?mode=r_c" class="card" target="_blank">
+                <i class="ph ph-code card-icon"></i>
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 360 362"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg> WhatsApp</h2>
+                <p>¿Prefieres una comunicación más fluida? Puedes unirte a este grupo para compartir conocimientos, resolver dudas técnicas y discutir temas de interés común.</p>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024-2026 dlemo-kun</p>
+    </footer>
+
+    <script src="/js/blog.js"></script>
+</body>
+</html>

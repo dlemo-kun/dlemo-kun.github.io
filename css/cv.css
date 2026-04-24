@@ -10,6 +10,7 @@
     --color-menu-bar-hover: #888;
     --color-menu-bar-box-shadow: #666;
 }
+
 @media (prefers-color-scheme: dark) {
     :root {
         --color-main: #121212;                          
@@ -22,53 +23,6 @@
         --color-menu-bar-hover: #3d3d3d;                
         --color-menu-bar-box-shadow: rgba(0, 0, 0, 0.6);
     }
-}
-/* Tema claro */
-body.theme-light {
-    --color-main: #f0f0f0ff;
-    --color-section: #ddd;
-    --color-section-box-shadow: transparent;
-    --color-font: #1a1a1a;
-    --color-menu-bar: #777;
-    --color-menu-bar-font: #f0f0f0ff;
-    --color-menu-bar-border: #888;
-    --color-menu-bar-hover: #888;
-    --color-menu-bar-box-shadow: #666;
-}
-/* body.theme-light {
-    --color-main: #ff0000;
-    --color-section: #00ff00;
-    --color-section-box-shadow: transparent;
-    --color-font: #0000ff;
-    --color-menu-bar: #ff00ff;
-    --color-menu-bar-font: #ffff00;
-    --color-menu-bar-border: #00ffff;
-    --color-menu-bar-hover: #ffffff;
-    --color-menu-bar-box-shadow: #00000066;
-} */
-/* Tema oscuro */
-body.theme-dark {
-    --color-main: #121212;                          
-    --color-font: #e0e0e0;                          
-    --color-section: #1e1e1e;                       
-    --color-section-box-shadow: rgba(0, 0, 0, 0.4); 
-    --color-menu-bar: #1e1e1e;                      
-    --color-menu-bar-font: #e0e0e0;                 
-    --color-menu-bar-border: #444444;               
-    --color-menu-bar-hover: #3d3d3d;                
-    --color-menu-bar-box-shadow: rgba(0, 0, 0, 0.6);
-}
-/* Tema clásico */
-body.theme-classic {
-    --color-main: #f8f9fa;
-    --color-section: #e9ecef;
-    --color-section-box-shadow: #6c757d14;
-    --color-font: #212529;
-    --color-menu-bar: #495057;
-    --color-menu-bar-font: #f8f9fa;
-    --color-menu-bar-border: #6c757d;
-    --color-menu-bar-hover: #6c757d;
-    --color-menu-bar-box-shadow: #2125291a;
 }
 
 * {
@@ -264,6 +218,20 @@ main{
         margin: 10px 0;
         p {
             margin-top: 10px;
+            font-size: 1.17em;
+            font-weight: bold;
+        }
+    }
+    .post-img-container-new {
+        /* display: inline-block; */
+        display: flex;
+        flex-direction: column;
+        max-width: 100%;
+        overflow: hidden;
+        /* margin: 10px 0; */
+        gap: 10px;
+        p {
+            margin-top: auto;
             font-size: 1.17em;
             font-weight: bold;
         }
