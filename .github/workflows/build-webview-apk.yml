@@ -1,0 +1,317 @@
+name: Build WebView APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modo: online (URL en vivo) u offline (empaquetar web del repo)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - online
+          - offline
+        default: ""
+      url:
+        description: "URL en tiempo real (solo modo online; vacío usa webview-config.json o GitHub Pages)"
+        required: false
+        type: string
+        default: ""
+      web_dir:
+        description: "Carpeta de la web en el repo (solo modo offline; vacío usa webview-config.json)"
+        required: false
+        type: string
+        default: ""
+      app_name:
+        description: "Nombre de la app (vacío usa webview-config.json)"
+        required: false
+        type: string
+        default: ""
+      create_release:
+        description: "Publicar también como GitHub Release"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Load configuration
+        id: cfg
+        shell: bash
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_URL: ${{ github.event.inputs.url }}
+          INPUT_WEB_DIR: ${{ github.event.inputs.web_dir }}
+          INPUT_APP_NAME: ${{ github.event.inputs.app_name }}
+          INPUT_RELEASE: ${{ github.event.inputs.create_release }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          python3 - << 'PY'
+          import json, os, re
+
+          cfg_path = ".github/webview-config.json"
+          cfg = {}
+          if os.path.exists(cfg_path):
+              with open(cfg_path, "r", encoding="utf-8") as f:
+                  cfg = json.load(f)
+
+          def pick(env_name, key, default=""):
+              val = (os.environ.get(env_name) or "").strip()
+              if val:
+                  return val
+              cval = cfg.get(key, default)
+              if isinstance(cval, bool):
+                  return str(cval).lower()
+              return str(cval) if cval is not None else default
+
+          mode = pick("INPUT_MODE", "mode", "online").lower()
+          if mode not in ("online", "offline"):
+              raise SystemExit(f"Modo inválido: {mode}. Usa 'online' u 'offline'.")
+
+          owner = os.environ["REPO_OWNER"].lower()
+          repo_name = os.environ["REPO_NAME"]
+          default_pages = f"https://{owner}.github.io/{repo_name}/"
+
+          url = pick("INPUT_URL", "url", "")
+          if mode == "online" and not url:
+              url = default_pages
+
+          web_dir = pick("INPUT_WEB_DIR", "web_dir", ".")
+          entry_file = str(cfg.get("entry_file", "index.html")).lstrip("/")
+          build_command = str(cfg.get("build_command", "")).strip()
+          icon_path = str(cfg.get("icon_path", "")).strip()
+          app_name = pick("INPUT_APP_NAME", "app_name", repo_name)
+          package_id = str(cfg.get("package_id", "")).strip()
+          if not package_id:
+              safe = re.sub(r"[^a-z0-9]", "", repo_name.lower()) or "webapp"
+              if safe[0].isdigit():
+                  safe = f"app{safe}"
+              package_id = f"io.github.{re.sub(r'[^a-z0-9]', '', owner) or 'user'}.{safe}"
+
+          version_name = str(cfg.get("version_name", "1.0.0"))
+          version_code = str(int(cfg.get("version_code", 1)))
+          theme_color = str(cfg.get("theme_color", "#0F172A"))
+          pull_to_refresh = str(bool(cfg.get("pull_to_refresh", True))).lower()
+          allow_external_links = str(bool(cfg.get("allow_external_links", True))).lower()
+          keep_screen_on = str(bool(cfg.get("keep_screen_on", False))).lower()
+
+          inp_rel = (os.environ.get("INPUT_RELEASE") or "").strip().lower()
+          create_release = inp_rel if inp_rel in ("true", "false") else str(bool(cfg.get("create_release", False))).lower()
+
+          safe_slug = re.sub(r"[^A-Za-z0-9._-]+", "-", app_name).strip("-") or repo_name
+
+          values = {
+              "mode": mode,
+              "url": url,
+              "web_dir": web_dir,
+              "entry_file": entry_file,
+              "build_command": build_command,
+              "icon_path": icon_path,
+              "app_name": app_name,
+              "app_slug": safe_slug,
+              "package_id": package_id,
+              "version_name": version_name,
+              "version_code": version_code,
+              "theme_color": theme_color,
+              "pull_to_refresh": pull_to_refresh,
+              "allow_external_links": allow_external_links,
+              "keep_screen_on": keep_screen_on,
+              "create_release": create_release,
+          }
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              for k, v in values.items():
+                  out.write(f"{k}={v}\n")
+
+          print("Configuración cargada:", json.dumps(values, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Optional web build (Node/etc.)
+        if: steps.cfg.outputs.mode == 'offline' && steps.cfg.outputs.build_command != ''
+        shell: bash
+        run: |
+          echo "Ejecutando build_command: ${{ steps.cfg.outputs.build_command }}"
+          eval "${{ steps.cfg.outputs.build_command }}"
+
+      - name: Copy Android WebView template
+        shell: bash
+        run: |
+          rm -rf .android-build
+          cp -r .github/webview-template .android-build
+
+      - name: Bundle web files (offline mode)
+        if: steps.cfg.outputs.mode == 'offline'
+        shell: bash
+        env:
+          WEB_DIR: ${{ steps.cfg.outputs.web_dir }}
+          ENTRY_FILE: ${{ steps.cfg.outputs.entry_file }}
+        run: |
+          python3 - << 'PY'
+          import os, shutil
+
+          src = os.path.abspath(os.environ["WEB_DIR"])
+          dst = os.path.abspath(".android-build/app/src/main/assets/www")
+          entry = os.environ["ENTRY_FILE"]
+
+          if not os.path.isdir(src):
+              raise SystemExit(f"No existe web_dir: {src}")
+
+          os.makedirs(dst, exist_ok=True)
+          ignore_names = {".git", ".github", ".android-build", "node_modules", ".DS_Store"}
+
+          def ignore_fn(directory, names):
+              return [n for n in names if n in ignore_names or n.endswith(".apk")]
+
+          for item in os.listdir(src):
+              if item in ignore_names or item.endswith(".apk"):
+                  continue
+              s = os.path.join(src, item)
+              d = os.path.join(dst, item)
+              if os.path.isdir(s):
+                  shutil.copytree(s, d, ignore=ignore_fn, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(s, d)
+
+          entry_path = os.path.join(dst, entry)
+          if not os.path.exists(entry_path):
+              raise SystemExit(f"No se encontró el archivo de entrada '{entry}' dentro de '{src}'.")
+          print(f"Web empaquetada correctamente en {dst} (entrada: {entry})")
+          PY
+
+      - name: Generate launcher icons
+        shell: bash
+        env:
+          ICON_PATH: ${{ steps.cfg.outputs.icon_path }}
+          THEME_COLOR: ${{ steps.cfg.outputs.theme_color }}
+          APP_NAME: ${{ steps.cfg.outputs.app_name }}
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'PY'
+          import os
+          from PIL import Image, ImageDraw
+
+          icon_path = (os.environ.get("ICON_PATH") or "").strip()
+          theme_hex = (os.environ.get("THEME_COLOR") or "#0F172A").strip()
+          app_name = (os.environ.get("APP_NAME") or "A").strip()
+
+          def hex_to_rgb(h):
+              h = h.lstrip("#")
+              if len(h) == 6:
+                  return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+              return (15, 23, 42)
+
+          base = None
+          if icon_path and os.path.exists(icon_path):
+              base = Image.open(icon_path).convert("RGBA")
+              w, h = base.size
+              side = min(w, h)
+              base = base.crop(((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2))
+          else:
+              size = 512
+              bg = hex_to_rgb(theme_hex)
+              base = Image.new("RGBA", (size, size), bg + (255,))
+              draw = ImageDraw.Draw(base)
+              # Minimalist globe/app mark fallback
+              margin = 104
+              draw.ellipse((margin, margin, size - margin, size - margin), outline=(56, 189, 248, 255), width=22)
+              draw.ellipse((margin + 78, margin, size - margin - 78, size - margin), outline=(56, 189, 248, 255), width=14)
+              draw.line((margin, size // 2, size - margin, size // 2), fill=(56, 189, 248, 255), width=14)
+
+          densities = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          res_root = ".android-build/app/src/main/res"
+          for folder, px in densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              resized = base.resize((px, px), Image.Resampling.LANCZOS)
+              resized.save(os.path.join(out_dir, "ic_launcher.png"))
+
+              # Round mask
+              mask = Image.new("L", (px, px), 0)
+              mdraw = ImageDraw.Draw(mask)
+              mdraw.ellipse((0, 0, px - 1, px - 1), fill=255)
+              round_img = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+              round_img.paste(resized, (0, 0), mask)
+              round_img.save(os.path.join(out_dir, "ic_launcher_round.png"))
+          print("Iconos generados.")
+          PY
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Decode release keystore (optional)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > .android-build/app/release.keystore
+            echo "Keystore de release decodificado."
+          else
+            echo "Sin keystore de release en Secrets; se usará firma debug."
+          fi
+
+      - name: Build APK
+        working-directory: .android-build
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          gradle assembleRelease --no-daemon             -PappPackageId="${{ steps.cfg.outputs.package_id }}"             -PappName="${{ steps.cfg.outputs.app_name }}"             -PappVersionCode="${{ steps.cfg.outputs.version_code }}"             -PappVersionName="${{ steps.cfg.outputs.version_name }}"             -PappMode="${{ steps.cfg.outputs.mode }}"             -PappUrl="${{ steps.cfg.outputs.url }}"             -PappEntryFile="${{ steps.cfg.outputs.entry_file }}"             -PappThemeColor="${{ steps.cfg.outputs.theme_color }}"             -PappPullToRefresh="${{ steps.cfg.outputs.pull_to_refresh }}"             -PappAllowExternalLinks="${{ steps.cfg.outputs.allow_external_links }}"             -PappKeepScreenOn="${{ steps.cfg.outputs.keep_screen_on }}"
+
+      - name: Rename APK
+        id: apk
+        shell: bash
+        run: |
+          SRC=".android-build/app/build/outputs/apk/release/app-release.apk"
+          OUT="${{ steps.cfg.outputs.app_slug }}-${{ steps.cfg.outputs.mode }}-v${{ steps.cfg.outputs.version_name }}.apk"
+          cp "$SRC" "$OUT"
+          echo "apk_file=$OUT" >> "$GITHUB_OUTPUT"
+          ls -lh "$OUT"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.cfg.outputs.app_slug }}-${{ steps.cfg.outputs.mode }}-apk
+          path: ${{ steps.apk.outputs.apk_file }}
+          retention-days: 30
+
+      - name: Publish GitHub Release (optional)
+        if: steps.cfg.outputs.create_release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.cfg.outputs.version_name }}-${{ steps.cfg.outputs.mode }}
+          name: ${{ steps.cfg.outputs.app_name }} (${{ steps.cfg.outputs.mode }}) v${{ steps.cfg.outputs.version_name }}
+          files: ${{ steps.apk.outputs.apk_file }}
+          make_latest: "true"

@@ -1,0 +1,17 @@
+{
+  "app_name": "dlemo-kun",
+  "package_id": "io.github.dlemo-kun",
+  "version_name": "3.5.1",
+  "version_code": 1,
+  "mode": "online",
+  "url": "dlemo-kun.github.io",
+  "web_dir": ".",
+  "entry_file": "index.html",
+  "build_command": "",
+  "icon_path": "assets/png/mini_logo_color_negatico_web.png",
+  "theme_color": "#0F172A",
+  "pull_to_refresh": false,
+  "allow_external_links": true,
+  "keep_screen_on": false,
+  "create_release": true
+}
