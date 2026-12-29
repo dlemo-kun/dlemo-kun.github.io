@@ -24,4 +24,81 @@ document.addEventListener('DOMContentLoaded', function () {
       updateMenuToggleSVG();
     }
   });
+
+  // Igualar la altura de cada elemento (por posición) dentro de los .post-img-container-new de un mismo .post-img-div
+  function equalizePostImgContainers() {
+    document.querySelectorAll('.post-img-div').forEach((group) => {
+      const containers = group.querySelectorAll(':scope > .post-img-container-new');
+      if (containers.length === 0) return;
+
+      // Restablecer alturas para recalcular correctamente
+      containers.forEach((container) => {
+        Array.from(container.children).forEach((child) => {
+          child.style.height = '';
+        });
+      });
+
+      // No aplicar si el grid tiene una sola columna
+      const gridColumns = getComputedStyle(group).gridTemplateColumns.trim();
+      const columnCount = gridColumns && gridColumns !== 'none' ? gridColumns.split(/\s+/).length : 1;
+      if (columnCount <= 1) return;
+
+      // Agrupar contenedores por fila según su posición vertical
+      const rows = [];
+      containers.forEach((container) => {
+        const top = container.getBoundingClientRect().top;
+        const lastRow = rows[rows.length - 1];
+        if (!lastRow || Math.abs(top - lastRow.top) > 2) {
+          rows.push({ top, items: [container] });
+        } else {
+          lastRow.items.push(container);
+        }
+      });
+
+      // Igualar alturas solo entre contenedores de la misma fila
+      rows.forEach(({ items }) => {
+        if (items.length <= 1) return;
+
+        let maxChildren = 0;
+        items.forEach((container) => {
+          if (container.children.length > maxChildren) {
+            maxChildren = container.children.length;
+          }
+        });
+
+        for (let i = 0; i < maxChildren; i++) {
+          let maxHeight = 0;
+
+          items.forEach((container) => {
+            const child = container.children[i];
+            if (child) {
+              const height = child.getBoundingClientRect().height;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            }
+          });
+
+          if (maxHeight > 0) {
+            items.forEach((container) => {
+              const child = container.children[i];
+              if (child) {
+                child.style.height = `${maxHeight}px`;
+              }
+            });
+          }
+        }
+      });
+    });
+  }
+
+  // Ejecutar al cargar el DOM, al terminar de cargar imágenes y al redimensionar
+  equalizePostImgContainers();
+  window.addEventListener('load', equalizePostImgContainers);
+
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(equalizePostImgContainers, 100);
+  });
 });

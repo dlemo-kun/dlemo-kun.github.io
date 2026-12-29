@@ -355,3 +355,144 @@ th {
     color: var(--color-menu-bar-font);
     font-size: 1.5rem;
 }
+
+/* Iconos SVG */
+[class^="icono-"] {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    margin-bottom: 6px;
+    vertical-align: middle;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Iconos monocromáticos (se ajustan al color del texto automáticamente) */
+.icono-markdown,
+.icono-golang,
+.icono-github,
+.icono-r {
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icono-golang {
+    width: 48px;
+    -webkit-mask-image: url("/assets/svg/golang.svg");
+    mask-image: url("/assets/svg/golang.svg");
+}
+
+.icono-github {
+    -webkit-mask-image: url("/assets/svg/github.svg");
+    mask-image: url("/assets/svg/github.svg");
+}
+
+.icono-markdown {
+    width: 48px;
+    -webkit-mask-image: url("/assets/svg/markdown.svg");
+    mask-image: url("/assets/svg/markdown.svg");
+}
+
+.icono-r {
+    -webkit-mask-image: url("/assets/svg/r.svg");
+    mask-image: url("/assets/svg/r.svg");
+}
+
+.icono-adobe-photoshop {
+    background-image: url("/assets/svg/adobe_photoshop.svg");
+}
+
+.icono-blender {
+    background-image: url("/assets/svg/blender.svg");
+}
+
+.icono-bun {
+    background-image: url("/assets/svg/bun.svg");
+}
+
+.icono-c {
+    background-image: url("/assets/svg/c.svg");
+}
+
+.icono-cpp {
+    background-image: url("/assets/svg/cpp.svg");
+}
+
+.icono-css {
+    background-image: url("/assets/svg/css.svg");
+}
+
+.icono-django {
+    background-image: url("/assets/svg/django.svg");
+}
+
+.icono-dotenv {
+    background-image: url("/assets/svg/dotenv.svg");
+}
+
+.icono-git {
+    background-image: url("/assets/svg/git.svg");
+}
+
+.icono-godot {
+    background-image: url("/assets/svg/godot.svg");
+}
+
+.icono-html {
+    background-image: url("/assets/svg/html.svg");
+}
+
+.icono-java {
+    background-image: url("/assets/svg/java.svg");
+}
+
+.icono-javascript {
+    background-image: url("/assets/svg/javascript.svg");
+}
+
+.icono-json {
+    background-image: url("/assets/svg/json.svg");
+}
+
+.icono-kotlin {
+    background-image: url("/assets/svg/kotlin.svg");
+}
+
+.icono-krita {
+    background-image: url("/assets/svg/krita.svg");
+}
+
+.icono-powershell {
+    background-image: url("/assets/svg/powershell.svg");
+}
+
+.icono-python {
+    background-image: url("/assets/svg/python.svg");
+}
+
+.icono-ruby {
+    background-image: url("/assets/svg/ruby.svg");
+}
+
+.icono-sqlite {
+    background-image: url("/assets/svg/sqlite.svg");
+}
+
+.icono-svg {
+    background-image: url("/assets/svg/svg.svg");
+}
+
+.icono-visual-studio-code {
+    background-image: url("/assets/svg/visual_studio_code.svg");
+}
+
+.icono-youtube {
+    background-image: url("/assets/svg/youtube.svg");
+}
