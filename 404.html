@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
     <title>Mi Portafolio Minimalista</title>
-    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header class="navbar">
@@ -16,21 +17,37 @@
     <!-- Contenido Principal -->
     <main class="container">
         <section class="hero">
-            <h1>Error 404</h1>
+            <h1 class="white-space-nowrap">Error 404</h1>
             <p>La página que buscas no se encuentra.</p>
             <p>Es posible que hayas escrito mal la dirección o que la página haya sido eliminada.</p>
         </section>
 
         <section class="bento-grid">
-            <a href="/" class="card card-primary" style="padding: 0;">
+            <a href="/" class="card" style="padding: 0;">
                 <img src="/assets/webp/gran_marian.webp" alt="Git logo svg" style="border-radius: 20px;">
             </a>
-            <a href="/" class="card card-youtube">
+            <a href="/" class="card" target="_blank">
                 <i class="ph ph-file-text card-icon"></i>
                 <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-home"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg> Vaya a el Inicio</h2>
                 <p>Parece que te has perdido. Haz clic aquí para volver a la página principal.</p>
             </a>
-            <a href="https://dlemo-kun.github.io/cv/#" class="card card-primary">
+            <div class="card card-youtube">
+                <a href="https://emoji-db.pages.dev/" class="enlace-tarjeta-completa" target="_blank" aria-label="Ir a mi canal de YouTube"></a>
+                <div class="contenido-tarjeta">
+                    <i class="ph ph-youtube-logo card-icon"></i>
+                    <h2><img src="https://emoji-db.pages.dev/favicon.webp" alt="" srcset=""  width="32" height="32">Emoji Database</h2>
+                    <p>Base de datos de emojis con búsqueda y filtrado, ideal para desarrolladores y diseñadores que buscan emojis de la mayor calidad.</p>
+                </div>
+                <a href="https://emoji-db.pages.dev/" id="latest-video-link" class="card card-video enlace-video-superior" target="_blank">
+                    <div class="video-thumbnail-container">
+                        <img id="latest-video-thumb" src="/assets/webp/sc_emoji-db.webp" alt="Cargando miniatura..." class="video-thumbnail">
+                        <div class="play-overlay">
+                            <i class="ph ph-play-circle"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <a href="https://dlemo-kun.pages.dev/cv/#" class="card card-primary">
                 <i class="ph ph-file-text card-icon"></i>
                 <h2><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-briefcase-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /></svg> Mira mi currículum</h2>
                 <p>Conoce mi experiencia laboral, educación y las habilidades que he adquirido a lo largo de mi carrera.</p>
@@ -39,7 +56,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2024-2026 dlemo-kun</p>
+        <p>&copy; 2024-2027 dlemo-kun</p>
     </footer>
 </body>
 </html>
