@@ -1,8 +1,8 @@
 {
   "app_name": "dlemo-kun",
   "package_id": "io.github.dlemokun",
-  "version_name": "3.5.2",
-  "version_code": 2,
+  "version_name": "4.0.0",
+  "version_code": 3,
   "mode": "online",
   "url": "https://dlemo-kun.github.io",
   "web_dir": ".",
